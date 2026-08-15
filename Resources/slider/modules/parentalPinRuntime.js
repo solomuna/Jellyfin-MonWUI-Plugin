@@ -1456,7 +1456,7 @@ function isMusicPlaybackItem(item) {
   const collectionType = String(item?.CollectionType || item?.collectionType || "").trim().toLowerCase();
 
   if (mediaType === "Audio") return true;
-  if (type === "Audio" || type === "MusicVideo" || type === "MusicAlbum" || type === "MusicArtist") return true;
+  if (type === "Audio" || type === "MusicAlbum" || type === "MusicArtist") return true;
   if (type === "Playlist") return true;
   if (type === "Folder" && (collectionType === "music" || collectionType === "musicvideos" || collectionType === "audio")) return true;
   return false;
@@ -1653,7 +1653,7 @@ async function tryRouteMusicPlaybackToGmmp(item, itemId) {
     const mediaType = String(item?.MediaType || "");
     if (!id) return false;
 
-    if (type === "Audio" || type === "MusicVideo" || mediaType === "Audio") {
+    if (type === "Audio" || mediaType === "Audio") {
       return !!(await gmmp?.playTrackById?.(id, { revealPlayer: true }).catch(() => false));
     }
     if (type === "MusicAlbum") {
