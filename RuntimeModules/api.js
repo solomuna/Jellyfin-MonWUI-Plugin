@@ -2737,7 +2737,6 @@ export async function playNow(itemId) {
     const collectionType = String(item?.CollectionType || item?.collectionType || "").trim().toLowerCase();
     const isMusicLeaf =
       type === "Audio" ||
-      type === "MusicVideo" ||
       mediaType === "Audio";
 
     const isMusicContainer =
